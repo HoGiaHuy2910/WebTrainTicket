@@ -1,0 +1,22 @@
+﻿@{
+    ViewBag.Title = "Login";
+}
+
+<h2>Login</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}
+
+<form method="post">
+    <label for="username">Username</label>
+    <input type="text" name="username" class="form-control" required />
+
+    <label for="password">Password</label>
+    <input type="password" name="password" class="form-control" required />
+
+    <br />
+    <button type="submit" class="btn btn-primary">Login</button>
+    @Html.ActionLink("Register", "Register", "Account", null, new { @class = "btn btn-link" })
+</form>

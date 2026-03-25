@@ -1,0 +1,63 @@
+﻿    @{
+        ViewBag.Title = "User Schedule";
+    }
+
+    <h2>Schedule</h2>
+
+    <!-- Form tìm kiếm -->
+    <form method="get" action="@Url.Action("UserSchedule", "Schedule")">
+        <label for="DepartureStation">Departure Station:</label>
+        <input type="text" id="DepartureStation" name="DepartureStation" />
+
+        <label for="ArrivalStation">Arrival Station:</label>
+        <input type="text" id="ArrivalStation" name="ArrivalStation" />
+
+        <label for="DepartureDate">Departure Date:</label>
+        <input type="date" id="DepartureDate" name="DepartureDate" />
+
+        <button type="submit" class="btn btn-success">Search</button>
+    </form>
+
+    <hr />
+    @if (TempData["RequireLogin"] != null)
+    {
+        <script>
+            alert("You need to login to book tickets.");
+            window.location.href = '@Url.Action("Login", "Account")';
+        </script>
+    }
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Train Code</th>
+                <th>Departure Station</th>
+                <th>Arrival Station</th>
+                <th>Departure Date</th>
+                <th>Departure Time</th>
+                <th>Arrival Time</th>
+                <th>Ticket Price (VND)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var route in Model)
+            {
+                <tr>
+                    <td>@route.TrainCode</td>
+                    <td>@route.DepartureStation</td>
+                    <td>@route.ArrivalStation</td>
+                    <td>@route.DepartureDate.ToString("yyyy-MM-dd")</td>
+                    <td>@route.DepartureTime.ToString(@"hh\:mm")</td>
+                    <td>@route.ArrivalTime.ToString(@"hh\:mm")</td>
+                    <th>@String.Format("{0:0,0} VND", route.TicketPrice)</th>
+                    <th>
+                        <a href="@Url.Action("AddCart", "Cart", new { id = route.RouteID, strURL = Request.Url.ToString() })"
+                           class="btn btn-success"
+                           onclick="return checkLogin(event);">
+                            Order
+                        </a>
+                    </th>
+                </tr>
+            }
+        </tbody>
+    </table>

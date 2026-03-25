@@ -1,0 +1,42 @@
+﻿@model IEnumerable<TrainTicket.Models.RefundRequest>
+@{
+    ViewBag.Title = "Refund Request Management";
+}
+
+<h2>Refund Request List</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Request ID</th>
+            <th>Order Detail ID</th>
+            <th>Account ID</th>
+            <th>Request Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RequestID</td>
+                <td>@item.OrderDetailID</td>
+                <td>@item.AccountID</td>
+                <td>@Html.DisplayFor(modelItem => item.RequestDate)</td>
+                <td>@item.Status</td>
+                <td>
+                    @if (item.Status == "Processing")
+                    {
+                        @Html.ActionLink("Approve", "Approve", new { id = item.RequestID }, new { @class = "btn btn-success btn-sm" })
+                        @Html.ActionLink("Reject", "Reject", new { id = item.RequestID }, new { @class = "btn btn-danger btn-sm" })
+                    }
+                    else
+                    {
+                        <span class="text-muted">Processed</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

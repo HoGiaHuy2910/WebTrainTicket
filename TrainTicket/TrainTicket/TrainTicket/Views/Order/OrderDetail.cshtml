@@ -1,0 +1,50 @@
+﻿@model IEnumerable<TrainTicket.Models.OrderDetailViewModel>
+
+@{
+    ViewBag.Title = "Order Detail";
+    var order = ViewBag.Order as TrainTicket.Models.Order;
+}
+
+@if (order != null)
+{
+    <h2>Order Detail - ID: @order.OrderID</h2>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>OrderDetail ID</th>
+                <th>Order ID</th>
+                <th>Route ID</th>
+                <th>Ticket Price</th>
+                <th>Quantity</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var detail in Model)
+            {
+                <tr>
+                    <td>
+                        @detail.OrderDetailID
+                    </td>
+                    <td>@detail.OrderID</td>
+                    <td>@detail.RouteID</td>
+                    <td>@detail.TicketPrice.ToString("N0") VND</td>
+                    <td>@detail.Quantity</td>
+                    <td>@detail.OrderDetailStatus</td>
+                    <td>
+                        @Html.ActionLink("Request Refund", "RequestRefund", "Order",
+                                         new { id = detail.OrderDetailID },
+                                         new { @class = "btn btn-warning" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No order details found.</p>
+}
+
+<a href="@Url.Action("OrderHistory", "Order")" class="btn btn-primary">Back to Order History</a>

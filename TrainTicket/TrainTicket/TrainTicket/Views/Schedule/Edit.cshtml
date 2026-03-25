@@ -1,0 +1,39 @@
+﻿@model TrainTicket.Models.Route
+
+@{
+    ViewBag.Title = "Edit Route";
+}
+
+<h2>Edit Route</h2>
+
+<form method="post" action="@Url.Action("Edit", "Schedule")">
+    @Html.AntiForgeryToken()
+
+
+    @Html.HiddenFor(model => model.RouteID)
+
+    <label for="TrainCode">Train Code</label>
+    @Html.TextBoxFor(model => model.TrainCode)
+
+    <label for="DepartureStation">Departure Station</label>
+    @Html.TextBoxFor(model => model.DepartureStation)
+
+    <label for="ArrivalStation">Arrival Station</label>
+    @Html.TextBoxFor(model => model.ArrivalStation)
+
+    <label for="DepartureDate">Departure Date</label>
+    @Html.TextBoxFor(model => model.DepartureDate, "{0:yyyy-MM-dd}", new { @type = "date" })
+
+    <label for="DepartureTime">Departure Time</label>
+    @Html.TextBoxFor(model => model.DepartureTime, new { @type = "time", @value = Model.DepartureTime.ToString(@"hh\:mm") })
+
+    <label for="ArrivalTime">Arrival Time</label>
+    @Html.TextBoxFor(model => model.ArrivalTime, new { @type = "time", @value = Model.ArrivalTime.ToString(@"hh\:mm") })
+
+    <label for="Price">Price</label>
+    @Html.TextBoxFor(model => model.TicketPrice)
+
+    <br />
+    <button type="submit">Save Changes</button>
+    @Html.ActionLink("Cancel", "Index")
+</form>

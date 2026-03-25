@@ -1,0 +1,30 @@
+﻿@model TrainTicket.Models.Account
+
+@{
+    ViewBag.Title = "Register";
+}
+
+<h2>Register</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <label for="Username">Username</label>
+    @Html.TextBoxFor(model => model.Username, new { @class = "form-control" })
+
+    <label for="Password">Password</label>
+    @Html.PasswordFor(model => model.Password, new { @class = "form-control" })
+
+    <label for="Email">Email</label>
+    @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @type = "email" })
+
+    <label for="PhoneNumber">Phone Number</label>
+    @Html.TextBoxFor(model => model.PhoneNumber, new { @class = "form-control" })
+
+    <label for="PhoneNumber">Role</label>
+    @Html.TextBoxFor(model => model.Role, new { @class = "form-control" })
+
+    <br />
+    <button type="submit" class="btn btn-success">Register</button>
+}

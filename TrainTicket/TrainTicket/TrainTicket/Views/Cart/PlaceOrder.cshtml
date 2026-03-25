@@ -1,0 +1,113 @@
+﻿@{
+    ViewBag.Title = "Place Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using TrainTicket.Models
+<h2 style="text-align:center">Information of Place an order</h2>
+
+@{
+    Account kh = (Account)Session["User"];
+}
+
+<table align="center" class="table table-bordered">
+    @using (Html.BeginForm("PlaceOrder", "Cart", FormMethod.Post, new { onsubmit = "return validatePayment()" }))
+    {
+        @Html.ValidationSummary(true)
+
+        <tr>
+            <td>Customer Name:</td>
+            <td style="font-weight:bold">@kh.Username</td>
+        </tr>
+
+        <tr>
+            <td>Email:</td>
+            <td style="font-weight:bold">@kh.Email</td>
+        </tr>
+
+        <tr>
+            <td>Phone Number:</td>
+            <td style="font-weight:bold">@kh.PhoneNumber</td>
+        </tr>
+
+        <tr>
+            <td>Role:</td>
+            <td style="font-weight:bold">@kh.Role</td>
+        </tr>
+
+        <tr>
+            <td>Order Date:</td>
+            <td style="font-weight:bold">@DateTime.Now.ToShortDateString()</td>
+        </tr>
+
+        <tr style="height:40px">
+            <td>Payment Method:</td>
+            <td>
+                <select id="paymentMethod" name="PaymentMethod" class="form-control" onchange="togglePaymentDetails()" required>
+                    <option value="">-- Select Payment Method --</option>
+                    <option value="Bank">Bank Transfer</option>
+                    <option value="MoMo">MoMo E-wallet</option>
+                </select>
+            </td>
+        </tr>
+
+        <!-- Thông tin ngân hàng -->
+        <tr id="bankDetails" style="display: none;">
+            <td colspan="2" class="text-center">
+                <img src="@Url.Content("~/Content/images/bank_qr.JPG")" alt="Bank QR Code" width="200">
+                <p>Bank Name: MBbank</p>
+                <p>Account Number: 7788201004129</p>
+            </td>
+        </tr>
+
+        <!-- Thông tin MoMo -->
+        <tr id="momoDetails" style="display: none;">
+            <td colspan="2" class="text-center">
+                <img src="@Url.Content("~/Content/images/momo_qr.JPG")" alt="Bank QR Code" width="200">
+            </td>
+        </tr>
+
+        <!-- Checkbox xác nhận đã thanh toán -->
+        <tr>
+            <td colspan="2">
+                <label>
+                    <input type="checkbox" id="paidCheckbox" name="PaidCheckbox"> I have paid successfully
+                </label>
+            </td>
+        </tr>
+
+        <tr>
+            <td colspan="2" class="text-center">
+                <input type="submit" value="Confirm Order" class="btn btn-success" />
+                <a href="@Url.Action("Cart", "Cart")" class="btn btn-secondary">Back to Cart</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<script>
+    function togglePaymentDetails() {
+        const paymentMethod = document.getElementById("paymentMethod").value;
+        const bankInfo = document.getElementById("bankDetails");
+        const momoInfo = document.getElementById("momoDetails");
+
+        if (paymentMethod === "Bank") {
+            bankInfo.style.display = "table-row";
+            momoInfo.style.display = "none";
+        } else if (paymentMethod === "MoMo") {
+            bankInfo.style.display = "none";
+            momoInfo.style.display = "table-row";
+        } else {
+            bankInfo.style.display = "none";
+            momoInfo.style.display = "none";
+        }
+    }
+
+    function validatePayment() {
+        const checkbox = document.getElementById("paidCheckbox");
+        if (!checkbox.checked) {
+            alert("Please pay before booking");
+            return false;
+        }
+        return true;
+    }
+</script>

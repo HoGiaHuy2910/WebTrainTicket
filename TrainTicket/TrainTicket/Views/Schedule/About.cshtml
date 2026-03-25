@@ -1,0 +1,71 @@
+﻿@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main class="about-container">
+    <section class="about-intro">
+        <h1>🚋 Welcome to GridHub Metro 🚋</h1>
+        <p>We provide a fast, convenient, and reliable metro ticket booking system to make your journey easier! 🚄</p>
+    </section>
+
+    <section class="about-story">
+        <h2>✨ Our Story ✨</h2>
+        <p>
+            GridHub Metro was created to simplify metro travel, making it easier for passengers to book tickets online and enjoy a seamless travel experience.
+            Our goal is to enhance urban mobility by providing a modern and efficient ticketing system! ✨
+        </p>
+    </section>
+
+    <section class="about-values">
+        <h2>📚 Core Values 📚</h2>
+        <ul>
+            <li><strong>Efficiency:</strong> Easy and quick ticket booking for every trip.</li>
+            <li><strong>Reliability:</strong> Secure transactions and accurate travel information.</li>
+            <li><strong>Customer Focus:</strong> Dedicated support to ensure a smooth experience.</li>
+        </ul>
+    </section>
+
+    <div class="social-icons">
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="40"></a>
+        <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="40"></a>
+    </div>
+</main>
+
+<style>
+    .about-container {
+        max-width: 800px;
+        margin: auto;
+        text-align: center;
+        font-family: 'Poppins', sans-serif;
+    }
+
+        .about-container h1, h2 {
+            color: #007b5e;
+        }
+
+        .about-container p {
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+    .about-values ul {
+        list-style: none;
+        padding: 0;
+    }
+
+    .about-values li {
+        margin: 10px 0;
+        font-size: 18px;
+    }
+
+    .social-icons a img {
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+        .social-icons a img:hover {
+            transform: scale(1.1);
+        }
+</style>

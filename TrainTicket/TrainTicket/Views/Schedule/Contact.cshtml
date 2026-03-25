@@ -1,0 +1,32 @@
+﻿
+@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main aria-labelledby="title" class="container py-5">
+    <h2 id="title" class="display-4 text-white">@ViewBag.Title</h2>
+    <h3 class="text-muted">@ViewBag.Message</h3>
+
+    <div class="border border-primary rounded-4 shadow p-4 mt-4" style="background-color: white; max-width: 600px;">
+        <h2 class="contact-subtitle">We’re here to help! Drop us a message.</h2>
+        <h4 class="text-secondary">Address:</h4>
+        <address class="mb-3">
+            One Microsoft Way<br />
+            Redmond, WA 98052-6399<br />
+            <abbr title="Phone">📞</abbr> 425.555.0100
+        </address>
+
+        <h4 class="text-secondary">Contact:</h4>
+        <address>
+            <strong>✉ Support:</strong>
+            <a href="mailto:Support@example.com" class="text-decoration-none text-primary">Support@example.com</a><br />
+            <strong>📢 Marketing:</strong>
+            <a href="mailto:Marketing@example.com" class="text-decoration-none text-primary">Marketing@example.com</a>
+        </address>
+        <div class="social-icons">
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook" width="40"></a>
+            <a href="#"><img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" width="40"></a>
+        </div>
+    </div>
+</main>

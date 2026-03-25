@@ -1,0 +1,76 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body style="background-image: url('@Url.Content("~/Content/images/TrainTicketBackGround.JPG")'); background-size: cover; background-position: center;">
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-success">
+        <div class="container">
+            @Html.ActionLink("GridHub Metro", "Index", "Schedule", new { area = "" }, new { @class = "navbar-brand" })
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "UserSchedule", "Schedule", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("About", "About", "Schedule", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Contact", "Contact", "Schedule", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li class="nav-link">@Html.Partial("~/Views/Cart/CartPartial.cshtml")</li>
+                    <li>@Html.ActionLink("History", "OrderHistory", "Order", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("RequestRefund", "Index", "RefundRequest", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li>@Html.ActionLink("Register", "Register", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+                    <ul class="navbar-nav flex-grow-1">
+                        @if (Session["Username"] != null)
+                        {
+                            <li><a class="nav-link">Welcome, @Session["Username"]</a></li>
+                            <li>@Html.ActionLink("Logout", "Logout", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+                        }
+                        else
+                        {
+                            <li>@Html.ActionLink("Login", "Login", "Account", new { area = "" }, new { @class = "nav-link" })</li>
+                        }
+                    </ul>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    <script>
+    function checkLogin(event) {
+        var isLoggedIn = '@Session["Username"]' !== '' && '@Session["Username"]' !== 'null';
+        if (!isLoggedIn) {
+            alert("You need to log in to continue.");
+            window.location.href = '@Url.Action("Login", "Account")';
+            event.preventDefault(); // Ngăn chặn chuyển trang
+            return false;
+        }
+        return true;
+    }
+    </script>
+
+</body>
+</html>
+<style>    .container.body-content {
+        background-color: rgba(255, 255, 255, 0.9); /* Nền trắng mờ */
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+    }
+</style>

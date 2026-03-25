@@ -1,0 +1,60 @@
+﻿@model  IEnumerable<TrainTicket.Models.Cart>
+@{
+    ViewBag.Title = "Cart";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Your Cart</h2>
+
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Route ID</th>
+            <th>Train Code</th>
+            <th>Departure Station</th>
+            <th>Arrival Station</th>
+            <th>Departure Date</th>
+            <th>Departure Time</th>
+            <th>Arrival Time</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.RouteID</td>
+                <td>@item.TrainCode</td>
+                <td>@item.DepartureStation</td>
+                <td>@item.ArrivalStation</td>
+                <td>@item.DepartureDate.ToShortDateString()</td>
+                <td>@item.DepartureTime</td>
+                <td>@item.ArrivalTime</td>
+                <td>
+                    @using (Html.BeginForm("CartUpdate", "Cart", new { id = item.RouteID }, FormMethod.Post))
+                    {
+                        <input type="number" name="txtQuantity" value="@item.Quantity" min="1" class="form-control" />
+                        <input type="submit" value="Update" class="btn btn-primary mt-2" />
+                    }
+                </td>
+                <td>@String.Format("{0:0,0}", item.Total) USD</td>
+                <td>
+                    <a href="@Url.Action("CartDelete", "Cart", new { id = item.RouteID })" class="btn btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr style="font-weight: bold; text-align: right;">
+            <td colspan="5">Quantity Sum: @ViewBag.sumProductQuantity</td>
+            <td colspan="2">Total: @String.Format("{0:0,0}", ViewBag.Total) USD</td>
+        </tr>
+        <tr style="font-weight: bold; text-align: right;">
+            <td colspan="8">
+                <a href="@Url.Action("AllCartDelete", "Cart")" class="btn btn-warning">Clear Cart</a>
+                <a href="@Url.Action("PlaceOrder", "Cart")" class="btn btn-primary">Place Order</a>
+            </td>
+        </tr>
+    </tfoot>
+</table>
